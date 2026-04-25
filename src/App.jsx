@@ -107,9 +107,9 @@ function App() {
   };
 
   return (
-    <div className="flex h-screen overflow-hidden bg-slate-100 flex-col lg:flex-row font-sans">
-      {/* Main Preview Area */}
-      <div className="flex-1 bg-gradient-to-br from-slate-200 to-slate-300 overflow-y-auto p-4 lg:p-12 flex justify-center items-start print-hide scroll-smooth">
+    <div className="flex h-screen overflow-hidden bg-slate-100 flex-col md:flex-row font-sans">
+      {/* Main Preview Area - Hidden on Mobile, Shown on Tab & Desktop */}
+      <div className="hidden md:flex flex-1 bg-gradient-to-br from-slate-200 to-slate-300 overflow-y-auto p-4 lg:p-12 justify-center items-start print-hide scroll-smooth">
         <div className="max-w-full overflow-x-auto border border-white bg-white shadow-sm">
           <A4Preview 
             ref={componentRef}
@@ -130,8 +130,8 @@ function App() {
       </div>
 
       {/* Configuration Sidebar */}
-      <div className="w-full lg:w-[480px] bg-white border-l border-slate-200 overflow-y-auto print-hide flex flex-col h-full shadow-2xl z-20 transition-all duration-300">
-        <div className="p-6 border-b border-slate-100 bg-white flex justify-between items-center">
+      <div className="w-full md:w-[380px] lg:w-[480px] bg-white border-l border-slate-200 overflow-y-auto print-hide flex flex-col h-full shadow-2xl z-20 transition-all duration-300">
+        <div className="p-4 lg:p-6 border-b border-slate-100 bg-white flex justify-between items-center">
           <div className="flex items-center gap-4">
             <img 
               src="/logo.png" 
@@ -168,7 +168,7 @@ function App() {
 
 
         
-        <div className="p-8 flex-1 overflow-y-auto bg-white custom-scrollbar">
+        <div className="p-4 lg:p-8 flex-1 overflow-y-auto bg-white custom-scrollbar">
           <SidebarForm 
             clientInfo={clientInfo} 
             setClientInfo={setClientInfo}
