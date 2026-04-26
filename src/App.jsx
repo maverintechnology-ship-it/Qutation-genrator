@@ -17,10 +17,9 @@ const SAVED_DATA = (() => {
 function App() {
   const [lastSaved, setLastSaved] = useState(null);
 
-  const [clientInfo, setClientInfo] = useState(SAVED_DATA.clientInfo || {
-    to: '',
-    siteAt: '',
-    date: new Date().toISOString().split('T')[0],
+  const [clientInfo, setClientInfo] = useState({
+    ...(SAVED_DATA.clientInfo || { to: '', siteAt: '' }),
+    date: new Date().toISOString().split('T')[0], // Always today
   });
 
   const [docTitle, setDocTitle] = useState(SAVED_DATA.docTitle || 'QUOTATION');

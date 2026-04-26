@@ -87,7 +87,6 @@ const A4Preview = forwardRef(({ docTitle, tableTitle, clientInfo, fromInfo, foot
                       <p className="text-[#001A33] font-bold text-sm">{fromInfo.name}</p>
                       <p className="text-gray-700 whitespace-pre-wrap leading-relaxed">{fromInfo.address}</p>
                       <div className="pt-2 space-y-1 text-[10px]">
-                        <div>GST NO : {fromInfo.gstNo}</div>
                         <div>CIN NO : {fromInfo.cinNo}</div>
                       </div>
                     </div>
