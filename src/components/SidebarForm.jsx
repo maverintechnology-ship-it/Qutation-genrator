@@ -1,5 +1,5 @@
 import React from 'react';
-import { Plus, Trash2, Printer, Settings2, RotateCcw } from 'lucide-react';
+import { Plus, Trash2, Printer, Settings2, RotateCcw, FileDown } from 'lucide-react';
 
 const SidebarForm = ({
   clientInfo,
@@ -455,8 +455,8 @@ const SidebarForm = ({
           onClick={() => handlePrint()}
           className="w-full py-4 bg-[#001A33] text-white rounded-xl shadow-lg flex items-center justify-center gap-3 hover:bg-black transition-all font-bold text-lg border-b-4 border-[#C5A022]/50 active:translate-y-1 active:border-b-0"
         >
-          <Printer size={22} className="text-[#C5A022]" />
-          Generate & Print PDF
+          <FileDown size={22} className="text-[#C5A022]" />
+          Generate & Download PDF
         </button>
         <button
           type="button"
@@ -466,7 +466,7 @@ const SidebarForm = ({
           <RotateCcw size={14} className="group-hover:rotate-[-45deg] transition-transform" />
           Clear All Data
         </button>
-        <p className="text-xs text-center text-gray-500 mt-2">Adjust your browser print settings to 'Save as PDF' and ensure 'Background Graphics' is checked.</p>
+        <p className="text-xs text-center text-gray-500 mt-2">In the print dialog, choose <b>Save as PDF</b> to download. On mobile, tap the share icon → Print → Save as PDF.</p>
       </div>
 
     </div>

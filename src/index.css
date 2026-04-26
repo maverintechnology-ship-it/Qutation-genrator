@@ -35,19 +35,45 @@ h1, h2, h3, h4, .font-serif {
   background: rgba(197, 160, 34, 0.4);
 }
 
+/* Hidden on screen — only shown when printing */
+.print-only-container {
+  display: none;
+}
+
 @media print {
   @page {
     size: A4;
     margin: 0;
   }
+
+  /* Hide everything except the print container */
+  body * {
+    visibility: hidden;
+  }
+
+  .print-only-container,
+  .print-only-container * {
+    visibility: visible;
+  }
+
+  .print-only-container {
+    display: block !important;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 210mm;
+  }
+
   body {
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
     background-color: white !important;
   }
+
   .print-hide {
     display: none !important;
   }
+
   .repeating-footer {
     position: fixed;
     bottom: 0;
@@ -61,9 +87,6 @@ h1, h2, h3, h4, .font-serif {
     background-color: white;
     z-index: 100;
   }
-  .print-content-wrapper {
-    padding-bottom: 30mm;
-  }
 }
 
 /* Nice focus rings */
@@ -72,4 +95,3 @@ input:focus, textarea:focus {
   border-color: var(--brand-gold) !important;
   box-shadow: 0 0 0 3px rgba(197, 160, 34, 0.1) !important;
 }
-

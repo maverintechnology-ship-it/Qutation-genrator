@@ -1,5 +1,4 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { useReactToPrint } from 'react-to-print';
 import SidebarForm from './components/SidebarForm';
 import A4Preview from './components/A4Preview';
 import { RotateCcw } from 'lucide-react';
@@ -17,7 +16,7 @@ const SAVED_DATA = (() => {
 
 function App() {
   const [lastSaved, setLastSaved] = useState(null);
-  
+
   const [clientInfo, setClientInfo] = useState(SAVED_DATA.clientInfo || {
     to: '',
     siteAt: '',
@@ -26,7 +25,6 @@ function App() {
 
   const [docTitle, setDocTitle] = useState(SAVED_DATA.docTitle || 'QUOTATION');
   const [tableTitle, setTableTitle] = useState(SAVED_DATA.tableTitle || 'SCHEDULE OF WORKS');
-
 
   const [fromInfo, setFromInfo] = useState(SAVED_DATA.fromInfo || {
     name: 'Naveh Leon Construction,',
@@ -61,7 +59,6 @@ function App() {
     { id: 2, value: 'Delivery: 2-3 weeks from the date of advance' }
   ]);
 
-
   const [taxInfo, setTaxInfo] = useState(SAVED_DATA.taxInfo || {
     showGst: true,
     cgstRate: 9,
@@ -74,26 +71,12 @@ function App() {
   });
 
   const componentRef = useRef();
-  
-  const handlePrint = useReactToPrint({
-    contentRef: componentRef,
-    documentTitle: `Quotation_${clientInfo.to || 'Client'}_${clientInfo.date}`,
-  });
 
   // Save to localStorage whenever state changes
   useEffect(() => {
     const data = {
-      clientInfo,
-      docTitle,
-      tableTitle,
-      fromInfo,
-      footerInfo,
-      items,
-      specs,
-      paymentTerms,
-      terms,
-      taxInfo,
-      discountInfo
+      clientInfo, docTitle, tableTitle, fromInfo,
+      footerInfo, items, specs, paymentTerms, terms, taxInfo, discountInfo
     };
     localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
     setLastSaved(new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }));
@@ -106,40 +89,62 @@ function App() {
     }
   };
 
+  // Use native browser print — works perfectly on ALL platforms including mobile
+  const handlePrint = () => {
+    window.print();
+  };
+
   return (
     <div className="flex h-screen overflow-hidden bg-slate-100 flex-col md:flex-row font-sans">
-      {/* Main Preview Area - Hidden on Mobile, Shown on Tab & Desktop */}
-      <div className="hidden md:flex flex-1 bg-gradient-to-br from-slate-200 to-slate-300 overflow-y-auto p-4 lg:p-12 justify-center items-start print-hide scroll-smooth">
-        <div className="max-w-full overflow-x-auto border border-white bg-white shadow-sm">
-          <A4Preview 
-            ref={componentRef}
-            docTitle={docTitle}
-            tableTitle={tableTitle}
-            clientInfo={clientInfo}
-            fromInfo={fromInfo}
-            footerInfo={footerInfo}
-            items={items}
-            specs={specs}
-            paymentTerms={paymentTerms}
-            terms={terms}
-            taxInfo={taxInfo}
-            discountInfo={discountInfo}
-          />
 
+      {/* A4 Preview (only shown on tablet/desktop, and used as the print target) */}
+      <div className="hidden md:flex flex-1 bg-gradient-to-br from-slate-200 to-slate-300 overflow-hidden p-4 lg:p-8 justify-center items-start print-hide">
+        <div className="w-full h-full overflow-auto flex justify-center p-4 custom-scrollbar">
+          <div className="scale-[0.45] md:scale-[0.45] lg:scale-[0.70] xl:scale-[0.85] 2xl:scale-100 origin-top border border-white bg-white shadow-2xl transition-all duration-500 mb-[600px]">
+            <A4Preview
+              ref={componentRef}
+              docTitle={docTitle}
+              tableTitle={tableTitle}
+              clientInfo={clientInfo}
+              fromInfo={fromInfo}
+              footerInfo={footerInfo}
+              items={items}
+              specs={specs}
+              paymentTerms={paymentTerms}
+              terms={terms}
+              taxInfo={taxInfo}
+              discountInfo={discountInfo}
+            />
+          </div>
         </div>
+      </div>
+
+      {/* Hidden print-only A4 preview — always in DOM so window.print() picks it up on mobile too */}
+      <div className="print-only-container">
+        <A4Preview
+          docTitle={docTitle}
+          tableTitle={tableTitle}
+          clientInfo={clientInfo}
+          fromInfo={fromInfo}
+          footerInfo={footerInfo}
+          items={items}
+          specs={specs}
+          paymentTerms={paymentTerms}
+          terms={terms}
+          taxInfo={taxInfo}
+          discountInfo={discountInfo}
+        />
       </div>
 
       {/* Configuration Sidebar */}
       <div className="w-full md:w-[380px] lg:w-[480px] bg-white border-l border-slate-200 overflow-y-auto print-hide flex flex-col h-full shadow-2xl z-20 transition-all duration-300">
         <div className="p-4 lg:p-6 border-b border-slate-100 bg-white flex justify-between items-center">
           <div className="flex items-center gap-4">
-            <img 
-              src="/logo.png" 
-              alt="Naveh Leon Construction Logo" 
+            <img
+              src="/logo.png"
+              alt="Naveh Leon Construction Logo"
               className="h-16 w-16 object-contain"
-              onError={(e) => {
-                e.target.style.display = 'none';
-              }}
+              onError={(e) => { e.target.style.display = 'none'; }}
             />
             <div className="flex flex-col">
               <h1 className="text-2xl font-serif font-bold tracking-tight text-[#001A33] leading-none">
@@ -165,12 +170,9 @@ function App() {
           </button>
         </div>
 
-
-
-        
         <div className="p-4 lg:p-8 flex-1 overflow-y-auto bg-white custom-scrollbar">
-          <SidebarForm 
-            clientInfo={clientInfo} 
+          <SidebarForm
+            clientInfo={clientInfo}
             setClientInfo={setClientInfo}
             docTitle={docTitle}
             setDocTitle={setDocTitle}
@@ -188,26 +190,19 @@ function App() {
             setTerms={setTerms}
             taxInfo={taxInfo}
             setTaxInfo={setTaxInfo}
-
             discountInfo={discountInfo}
             setDiscountInfo={setDiscountInfo}
             handlePrint={handlePrint}
             resetData={resetData}
           />
         </div>
-        
+
         <div className="p-4 bg-slate-50 border-t border-slate-100 text-center">
           <p className="text-[10px] text-slate-400 font-medium uppercase tracking-widest">© 2026 Naveh Leon Construction</p>
         </div>
       </div>
-
-      {/* Print-only Container */}
-      <div className="hidden print:block print:w-full print:h-full m-0 p-0">
-         {/* react-to-print handles the target rendering */}
-      </div>
     </div>
   );
 }
-
 
 export default App;
