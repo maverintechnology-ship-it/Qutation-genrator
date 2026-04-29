@@ -63,7 +63,7 @@ const A4Preview = forwardRef(({ docTitle, tableTitle, clientInfo, fromInfo, foot
                 <div className="flex justify-end mb-4 text-sm font-semibold">
                   <div className="flex gap-4">
                     <span className="uppercase">Date</span>
-                    <span className="text-gray-600">{clientInfo.date ? new Date(clientInfo.date).toLocaleDateString() : '-'}</span>
+                    <span className="text-gray-600">{clientInfo.date ? (() => { const [y,m,d] = clientInfo.date.split('-'); return `${d}/${m}/${y}`; })() : '-'}</span>
                   </div>
                 </div>
 
